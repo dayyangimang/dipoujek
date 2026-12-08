@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>studispace</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0F12'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%236EE7B7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0D0F12;
+  --surface: #161920;
+  --surface-alt: #1E222B;
+  --surface-hover: #252A36;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --accent: #6EE7B7;
+  --accent-hover: #34D399;
+  --accent-ink: #0D0F12;
+  --accent-soft: rgba(110, 231, 183, 0.12);
+  --accent-border: rgba(110, 231, 183, 0.28);
+  --accent-glow: rgba(110, 231, 183, 0.18);
+  --amber: #cbb48d;
+  --danger: #ef4444;
+  --dock-bg: rgba(22, 25, 32, 0.78);
+  --backdrop: rgba(13, 15, 18, 0.78);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --bg: #F8F8F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F3F4F6;
+  --surface-hover: #E5E7EB;
+  --line: #E5E7EB;
+  --line-strong: #D1D5DB;
+  --text: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(21, 128, 61, 0.1);
+  --accent-border: rgba(21, 128, 61, 0.25);
+  --accent-glow: rgba(21, 128, 61, 0.14);
+  --amber: #b45309;
+  --danger: #dc2626;
+  --dock-bg: rgba(255, 255, 255, 0.82);
+  --backdrop: rgba(17, 24, 39, 0.45);
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+}
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+button svg, a svg {
+  pointer-events: none;
+  display: block;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SLIM TOP HEADER */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 56px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  max-width: 1320px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clock-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.clock-trigger:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.clock-trigger .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-secondary);
+}
+
+.clock-date-inline {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.timer-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.timer-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.timer-pill .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+}
+
+.timer-pill-value {
+  color: var(--text);
+}
+
+.timer-pill.active .timer-pill-value {
+  color: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.theme-btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* MAIN 3-COLUMN WORKSPACE */
+.workspace {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 20px 110px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* COLUMN 1: QUICK NOTES */
+.new-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  transition: all 0.15s;
+}
+
+.new-note-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.new-note-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.note-composer {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.note-input {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.note-input::placeholder,
+.note-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.note-textarea {
+  width: 100%;
+  min-height: 120px;
+  font-size: 13.5px;
+  color: var(--text);
+  resize: vertical;
+  outline: none;
+  line-height: 1.55;
+}
+
+.note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.note-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.note-status.show {
+  opacity: 1;
+}
+
+.note-status .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.note-save-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.note-save-btn:hover {
+  background: var(--accent-hover);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.notes-list:empty {
+  display: none;
+}
+
+.notes-list::-webkit-scrollbar,
+.schedule-scroll::-webkit-scrollbar,
+.calc-history-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.notes-list::-webkit-scrollbar-thumb,
+.schedule-scroll::-webkit-scrollbar-thumb,
+.calc-history-list::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.note-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.note-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-item strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.note-item p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.note-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.note-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.note-icon-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.note-icon-btn.delete:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.note-icon-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* COLUMN 2: MONTHLY CALENDAR */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  transition: all 0.15s;
+}
+
+.cal-nav-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cal-nav-btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+  align-content: start;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 6px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  min-height: 44px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.calendar-day:not(.empty):not(.today):hover {
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+
+.calendar-day.empty {
+  pointer-events: none;
+}
+
+.calendar-day.today {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.cal-today-mon {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  opacity: 0.85;
+}
+
+/* COLUMN 3: WEEKLY CLASS SCHEDULE */
+.schedule-tabs {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.schedule-tab {
+  padding: 8px 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.schedule-tab:hover {
+  color: var(--text);
+}
+
+.schedule-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.schedule-scroll {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 330px;
+  padding-right: 4px;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 9px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.schedule-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 58px;
+}
+
+.schedule-table td.schedule-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-right: 10px;
+  width: 96px;
+}
+
+.schedule-table td.schedule-course {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.schedule-table tbody tr:last-child th,
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-empty {
+  color: var(--text-muted);
+}
+
+.schedule-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-edit-day {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.schedule-edit-day > strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.schedule-edit-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 28px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.schedule-edit-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+}
+
+.schedule-edit-input:focus {
+  border-color: var(--accent);
+}
+
+.schedule-remove-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+}
+
+.schedule-remove-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.schedule-remove-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.schedule-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.schedule-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.schedule-edit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.schedule-edit-btn:hover {
+  background: var(--accent-hover);
+}
+
+.schedule-edit-btn.active {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.schedule-edit-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* FOOTER */
+.footer-muted {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+/* FLOATING BOTTOM GLASS DOCK */
+.dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  background: var(--dock-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  z-index: 1000;
+  max-width: calc(100vw - 24px);
+}
+
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.dock-item .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dock-item span {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dock-item:hover {
+  background: var(--surface-alt);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--line-strong);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* MENU OVERLAY */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2999;
+  display: none;
+}
+
+.menu-backdrop.open {
+  display: block;
+}
+
+.menu-dropdown {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92vw;
+  max-width: 1160px;
+  max-height: 82vh;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  display: none;
+  z-index: 3000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-dropdown.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.menu-section {
+  margin-bottom: 24px;
+}
+
+.menu-section:last-child {
+  margin-bottom: 0;
+}
+
+.menu-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.menu-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+
+.menu-box:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.menu-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menu-box-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.menu-box-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-box-category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.menu-box-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.menu-box-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.menu-box-action {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+/* MODALS */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.modal-overlay.open {
+  display: grid;
+}
+
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.modal-close.floating {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.modal-close:hover {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.modal-close .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* CLOCK MODAL */
+.clock-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 360px;
+  padding: 48px 24px;
+}
+
+.clock-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.clock-time {
+  font-size: clamp(44px, 11vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 28px;
+}
+
+.clock-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.clock-action-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.clock-action-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.clock-action-btn span {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CALENDAR MODAL */
+.calendar-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.calendar-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.calendar-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* TIMER MODAL */
+.timer-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 380px;
+  padding: 48px 24px;
+}
+
+.timer-display {
+  font-size: clamp(48px, 12vw, 92px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 24px;
+}
+
+.timer-inputs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.timer-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.timer-inputs input {
+  width: 88px;
+  padding: 10px;
+  text-align: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.timer-inputs input:focus {
+  border-color: var(--accent);
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.timer-btn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.timer-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.timer-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.timer-btn-secondary {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.timer-btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+/* SCHEDULE MODAL */
+.schedule-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.schedule-modal-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* CALCULATOR MODAL */
+.calc-modal-content {
+  max-width: 440px;
+  padding: 22px;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.calc-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.calc-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.calc-format-toggle {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: var(--surface-alt);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.calc-format-toggle:hover,
+.calc-format-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.calc-screen {
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.calc-expression {
+  width: 100%;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-result {
+  width: 100%;
+  overflow: hidden;
+  font-size: clamp(1.8rem, 7vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-key {
+  min-height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface-alt);
+  font-size: 16px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s;
+}
+
+.calc-key:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.calc-key.operator {
+  color: var(--accent);
+}
+
+.calc-key.action {
+  color: var(--amber);
+}
+
+.calc-key.equals {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.calc-key.equals:hover {
+  background: var(--accent-hover);
+}
+
+.calc-history {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.calc-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.calc-history-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calc-clear-history {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.calc-history-list {
+  display: grid;
+  gap: 6px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.calc-history-item {
+  padding: 8px 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.calc-history-item span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.calc-history-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-history-empty {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1023px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bento-schedule {
+    grid-column: span 2;
+  }
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    padding: 0 16px;
+  }
+  .clock-date-inline,
+  .clock-dot-sep,
+  .timer-word {
+    display: none;
+  }
+  .workspace {
+    padding: 14px 16px 104px;
+  }
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .bento-schedule {
+    grid-column: span 1;
+  }
+  .card {
+    min-height: auto;
+    padding: 16px;
+  }
+  .dock {
+    bottom: 14px;
+    padding: 6px 8px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  .dock::-webkit-scrollbar {
+    display: none;
+  }
+  .dock-item {
+    padding: 7px 9px;
+  }
+  .dock-item span {
+    font-size: 10.5px;
+  }
+  .menu-dropdown {
+    width: 95vw;
+    padding: 20px;
+  }
+  .menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .calc-modal-content {
+    width: 95vw;
+    padding: 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>studispace</span>
+    </a>
+
+    <div class="nav-center">
+      <button class="clock-trigger" id="clockTrigger" type="button" aria-label="Buka jam digital layar penuh">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="tabular" id="currentTime">00:00</span>
+        <span class="clock-dot-sep" aria-hidden="true">·</span>
+        <span class="clock-date-inline" id="today">Memuat...</span>
+      </button>
+
+      <button class="timer-pill" id="headerTimerBtn" type="button" aria-label="Buka timer fokus">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+        <span class="timer-word">Timer</span>
+        <span class="timer-pill-value tabular" id="headerTimerValue">00:00</span>
+      </button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti tema gelap atau terang">
+        <svg class="icon" id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon" id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace">
+  <main class="bento-grid">
+
+    <!-- KOLOM 1: CATATAN CEPAT -->
+    <section class="card bento-notes" id="notes">
+      <div class="card-header">
+        <h2 class="card-title">Catatan Cepat</h2>
+        <button class="new-note-btn" id="newNoteBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Catatan Baru
+        </button>
+      </div>
+
+      <div class="note-composer">
+        <input class="note-input" id="noteTitle" type="text" placeholder="Beri judul catatan...">
+        <textarea class="note-textarea" id="noteContent" placeholder="Ketik ide, rangkuman tugas, atau catatan kuliah di sini..."></textarea>
+        <div class="note-actions">
+          <span class="note-status" id="noteStatus">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Tersimpan
+          </span>
+          <button class="note-save-btn" id="saveNoteBtn" type="button">Simpan Catatan</button>
+        </div>
+      </div>
+
+      <div class="notes-list" id="notesList"></div>
+    </section>
+
+    <!-- KOLOM 2: KALENDER BULANAN -->
+    <section class="card bento-calendar" aria-label="Kalender bulanan">
+      <div class="card-header">
+        <h2 class="card-title" id="calendarTitleSm">Kalender</h2>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" id="prevMonthSm" type="button" aria-label="Bulan sebelumnya">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="cal-nav-btn" id="nextMonthSm" type="button" aria-label="Bulan berikutnya">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="calendar-grid" id="calendarGridSm"></div>
+    </section>
+
+    <!-- KOLOM 3: JADWAL KELAS MINGGUAN -->
+    <section class="card bento-schedule" aria-label="Jadwal kelas mingguan">
+      <div class="card-header">
+        <h2 class="card-title">Jadwal Kelas</h2>
+      </div>
+      <div class="schedule-tabs" id="scheduleTabsSm"></div>
+      <div class="schedule-scroll" id="scheduleWrapSm">
+        <table class="schedule-table">
+          <tbody id="scheduleBodySm"></tbody>
+        </table>
+        <div class="schedule-editor" id="scheduleEditorSm" hidden></div>
+      </div>
+      <div class="schedule-footer">
+        <button class="schedule-edit-btn" id="scheduleEditBtnSm" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          <span id="scheduleEditLabelSm">Ubah Jadwal</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-muted">
+    <span>iki ngo sinau gok, ra males malesan tel</span>
+  </footer>
+</div>
+
+<!-- FLOATING GLASS BOTTOM DOCK -->
+<nav class="dock" aria-label="Navigasi cepat">
+  <a class="dock-item" href="https://drive.google.com/drive/folders/1WYZ73hEk0XJl9J48hRllyRr5k2bzmuof" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <span>Drive Materi</span>
+  </a>
+  <button class="dock-item" id="dockCalc" type="button">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
+    <span>Kalkulator</span>
+  </button>
+  <button class="dock-item" id="dockCalendar" type="button">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Kalender</span>
+  </button>
+  <button class="dock-item" id="dockSchedule" type="button">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="13" y2="18"/></svg>
+    <span>Jadwal</span>
+  </button>
+  <button class="dock-item" id="dockTimer" type="button">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+    <span>Timer</span>
+  </button>
+  <a class="dock-item" href="https://notebooklm.google.com/?authuser=0" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>NotebookLM</span>
+  </a>
+  <a class="dock-item" href="https://docs.google.com/document/u/0/?authuser=1" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+    <span>Docs</span>
+  </a>
+  <a class="dock-item" href="https://docs.google.com/spreadsheets/u/0/?authuser=1" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+    <span>Sheets</span>
+  </a>
+  <a class="dock-item" href="https://sso.undip.ac.id/pages/dashboard" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+    <span>SSO Undip</span>
+  </a>
+  <div class="dock-divider" aria-hidden="true"></div>
+  <button class="dock-item" id="dockMenuBtn" type="button" aria-expanded="false" aria-controls="menuDropdown">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Menu</span>
+  </button>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<nav class="menu-dropdown" id="menuDropdown" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+  <div class="menu-header">
+    <h2>Menu</h2>
+    <button class="modal-close" id="menuClose" type="button" aria-label="Tutup menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <section class="menu-section">
+    <div class="menu-section-title">LOKAL</div>
+    <div class="menu-grid">
+      <a class="menu-box" href="https://dayyangimang.github.io/adiruy/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div class="menu-box-category">KAMPUS</div>
+        </div>
+        <div class="menu-box-name">Web Incess</div>
+        <div class="menu-box-desc">Sistem akademik &amp; informasi kampus.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="#notes" id="notesMenuLink">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="menu-box-category">CATATAN</div>
+        </div>
+        <div class="menu-box-name">Catatan Cepat</div>
+        <div class="menu-box-desc">Tulis catatan &amp; simpan progress.</div>
+        <div class="menu-box-action">FOKUS CATATAN</div>
+      </a>
+      <a class="menu-box" href="#calcModal" id="calcMenuLink">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/></svg></div>
+          <div class="menu-box-category">ALAT</div>
+        </div>
+        <div class="menu-box-name">Kalkulator</div>
+        <div class="menu-box-desc">Hitung dengan cepat &amp; mudah.</div>
+        <div class="menu-box-action">BUKA KALKULATOR</div>
+      </a>
+      <a class="menu-box" href="#timerModal" id="timerLink">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg></div>
+          <div class="menu-box-category">FOKUS</div>
+        </div>
+        <div class="menu-box-name">Fokus Timer</div>
+        <div class="menu-box-desc">Kelola waktu belajar produktif.</div>
+        <div class="menu-box-action">BUKA TIMER</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="menu-section-title">WEB EKSTERNAL</div>
+    <div class="menu-grid">
+      <a class="menu-box" href="https://chatgpt.com/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="menu-box-category">AI &amp; ALAT</div>
+        </div>
+        <div class="menu-box-name">ChatGPT</div>
+        <div class="menu-box-desc">AI bantu belajar, ringkasan, &amp; ide.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://claude.ai/new" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="menu-box-category">AI &amp; ALAT</div>
+        </div>
+        <div class="menu-box-name">Claude</div>
+        <div class="menu-box-desc">AI untuk bantu berpikir, menulis, &amp; belajar.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://gemini.google.com/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 12l-6.1 3.2L12 21l-1.9-5.8L4 12l6.1-3.2z"/></svg></div>
+          <div class="menu-box-category">AI &amp; ALAT</div>
+        </div>
+        <div class="menu-box-name">Gemini</div>
+        <div class="menu-box-desc">AI Google untuk eksperimen &amp; riset.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://github.com/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="menu-box-category">KULIAH</div>
+        </div>
+        <div class="menu-box-name">GitHub</div>
+        <div class="menu-box-desc">Simpan &amp; kelola project coding.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://mail.google.com/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="menu-box-category">KULIAH</div>
+        </div>
+        <div class="menu-box-name">Gmail</div>
+        <div class="menu-box-desc">Email untuk komunikasi kampus.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://docs.google.com/document/u/0/?authuser=1" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="menu-box-category">KULIAH</div>
+        </div>
+        <div class="menu-box-name">Google Docs</div>
+        <div class="menu-box-desc">Tulis catatan &amp; makalah tugas.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://drive.google.com/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="menu-box-category">KULIAH</div>
+        </div>
+        <div class="menu-box-name">Google Drive</div>
+        <div class="menu-box-desc">Tempat materi, tugas, dan file kuliah.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://keep.google.com/u/0/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div>
+          <div class="menu-box-category">ALAT HEMAT</div>
+        </div>
+        <div class="menu-box-name">Google Keep</div>
+        <div class="menu-box-desc">Catatan cepat &amp; todo kuliah.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://docs.google.com/spreadsheets/u/0/?authuser=1" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div>
+          <div class="menu-box-category">KULIAH</div>
+        </div>
+        <div class="menu-box-name">Google Sheets</div>
+        <div class="menu-box-desc">Rekap nilai &amp; data tugas.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://notebooklm.google.com/?authuser=0" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="menu-box-category">AI &amp; ALAT</div>
+        </div>
+        <div class="menu-box-name">NotebookLM</div>
+        <div class="menu-box-desc">Tanya jawab dari materi/PDF milikmu.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://sso.undip.ac.id/pages/dashboard" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg></div>
+          <div class="menu-box-category">KAMPUS</div>
+        </div>
+        <div class="menu-box-name">SSO Undip</div>
+        <div class="menu-box-desc">E-learning &amp; perkuliahan daring.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+      <a class="menu-box" href="https://www.youtube.com/" target="_blank" rel="noopener">
+        <div class="menu-box-header">
+          <div class="menu-box-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          <div class="menu-box-category">VIDEO</div>
+        </div>
+        <div class="menu-box-name">YouTube</div>
+        <div class="menu-box-desc">Kuliah dalam video, materi, &amp; tutorial.</div>
+        <div class="menu-box-action">BUKA LINK</div>
+      </a>
+    </div>
+  </section>
+</nav>
+
+<!-- FULLSCREEN CLOCK MODAL -->
+<div class="modal-overlay" id="clockModal" role="dialog" aria-modal="true" aria-label="Jam Digital Layar Penuh">
+  <div class="modal-content clock-modal-content">
+    <button class="modal-close floating" id="clockClose" type="button" aria-label="Tutup">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="clock-label">Jam Digital Layar Penuh</div>
+    <div class="clock-time tabular" id="clockDisplay">00:00:00</div>
+    <div class="clock-actions">
+      <button class="clock-action-btn" id="clockFormatBtn" type="button">
+        Format
+        <span id="clockFormatValue">24h</span>
+      </button>
+      <button class="clock-action-btn" id="clockTimerBtn" type="button">
+        Timer
+        <span id="clockTimerValue">00:00</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR MODAL -->
+<div class="modal-overlay" id="calendarModal" role="dialog" aria-modal="true" aria-label="Kalender Bulanan">
+  <div class="modal-content">
+    <div class="calendar-modal-header">
+      <h2 class="calendar-modal-title" id="calendarTitle">Kalender</h2>
+      <div class="calendar-header-actions">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" id="prevMonth" type="button" aria-label="Bulan sebelumnya">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="cal-nav-btn" id="nextMonth" type="button" aria-label="Bulan berikutnya">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <button class="modal-close" id="calendarClose" type="button" aria-label="Tutup">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+</div>
+
+<!-- SCHEDULE MODAL -->
+<div class="modal-overlay" id="scheduleModal" role="dialog" aria-modal="true" aria-label="Jadwal Kelas Mingguan">
+  <div class="modal-content">
+    <div class="schedule-modal-header">
+      <h2 class="calendar-modal-title">Jadwal Kelas Mingguan</h2>
+      <button class="modal-close" id="scheduleClose" type="button" aria-label="Tutup">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="schedule-modal-subtitle">Kelola jam dan mata kuliah berdasarkan program studi.</p>
+    <div class="schedule-tabs" id="scheduleTabs"></div>
+    <div class="schedule-scroll" id="scheduleTableWrap">
+      <table class="schedule-table">
+        <thead><tr><th>Hari</th><th>Jam</th><th>Mata Kuliah</th></tr></thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+    <div class="schedule-editor" id="scheduleEditor" hidden></div>
+    <div class="schedule-footer">
+      <button class="schedule-edit-btn" id="scheduleEditBtn" type="button">Ubah Jadwal</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIMER MODAL -->
+<div class="modal-overlay" id="timerModal" role="dialog" aria-modal="true" aria-label="Timer Fokus">
+  <div class="modal-content timer-modal-content">
+    <button class="modal-close floating" id="timerClose" type="button" aria-label="Tutup">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="clock-label">Pomodoro &amp; Timer Fokus</div>
+    <div class="timer-display tabular" id="timerDisplay">00:00</div>
+    <div class="timer-inputs">
+      <label>Menit<input type="number" id="timerMinutes" min="0" max="999" value="0"></label>
+      <label>Detik<input type="number" id="timerSeconds" min="0" max="59" value="0"></label>
+    </div>
+    <div class="timer-buttons">
+      <button class="timer-btn timer-btn-primary" id="timerStartBtn" type="button">Mulai</button>
+      <button class="timer-btn timer-btn-secondary" id="timerResetBtn" type="button">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- INTEGRATED CALCULATOR MODAL -->
+<div class="modal-overlay" id="calcModal" role="dialog" aria-modal="true" aria-label="Kalkulator">
+  <div class="modal-content calc-modal-content">
+    <div class="calc-header">
+      <h2 class="calc-title">Kalkulator</h2>
+      <button class="modal-close" id="calcClose" type="button" aria-label="Tutup">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="calc-tools">
+      <button class="calc-format-toggle" id="calcFormatToggle" type="button" aria-pressed="true">Pemisah ribuan: Aktif</button>
+    </div>
+    <div class="calc-screen" aria-live="polite">
+      <div class="calc-expression tabular" id="calcExpression">&nbsp;</div>
+      <div class="calc-result tabular" id="calcResult">0</div>
+    </div>
+    <div class="calc-keys">
+      <button class="calc-key action" type="button" data-action="clear">AC</button>
+      <button class="calc-key action" type="button" data-action="backspace" aria-label="Hapus satu angka">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+      </button>
+      <button class="calc-key operator" type="button" data-value="%">%</button>
+      <button class="calc-key operator" type="button" data-value="/">÷</button>
+      <button class="calc-key" type="button" data-value="7">7</button>
+      <button class="calc-key" type="button" data-value="8">8</button>
+      <button class="calc-key" type="button" data-value="9">9</button>
+      <button class="calc-key operator" type="button" data-value="*">×</button>
+      <button class="calc-key" type="button" data-value="4">4</button>
+      <button class="calc-key" type="button" data-value="5">5</button>
+      <button class="calc-key" type="button" data-value="6">6</button>
+      <button class="calc-key operator" type="button" data-value="-">−</button>
+      <button class="calc-key" type="button" data-value="1">1</button>
+      <button class="calc-key" type="button" data-value="2">2</button>
+      <button class="calc-key" type="button" data-value="3">3</button>
+      <button class="calc-key operator" type="button" data-value="+">+</button>
+      <button class="calc-key" type="button" data-value="0" style="grid-column: span 2;">0</button>
+      <button class="calc-key" type="button" data-value=".">.</button>
+      <button class="calc-key equals" type="button" data-action="equals">=</button>
+    </div>
+    <div class="calc-history">
+      <div class="calc-history-head">
+        <h3 class="calc-history-title">Riwayat</h3>
+        <button class="calc-clear-history" id="calcClearHistory" type="button">Hapus riwayat</button>
+      </div>
+      <div class="calc-history-list" id="calcHistoryList"></div>
+      <div class="calc-history-empty" id="calcHistoryEmpty" hidden>Belum ada riwayat hitung.</div>
+    </div>
+  </div>
+</div>
+
+<audio id="timerAlarm" preload="auto" src="digital-alarm-clock.mp3"></audio>
+
+<script>
+(() => {
+  // ========== SAFE STORAGE HELPERS ==========
+  function safeJsonParse(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>'"]/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    })[c]);
+  }
+
+  function normalizeEntry(entry) {
+    return {
+      jam: String(entry?.jam || '').trim() || '—',
+      matkul: String(entry?.matkul || '').trim() || '—'
+    };
+  }
+
+  // ========== ELEMENTS ==========
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIconSun = document.getElementById('themeIconSun');
+  const themeIconMoon = document.getElementById('themeIconMoon');
+
+  const clockTrigger = document.getElementById('clockTrigger');
+  const todayEl = document.getElementById('today');
+  const currentTimeEl = document.getElementById('currentTime');
+  const headerTimerBtn = document.getElementById('headerTimerBtn');
+  const headerTimerValue = document.getElementById('headerTimerValue');
+
+  const menuDropdown = document.getElementById('menuDropdown');
+  const menuBackdrop = document.getElementById('menuBackdrop');
+  const menuClose = document.getElementById('menuClose');
+  const dockMenuBtn = document.getElementById('dockMenuBtn');
+  const notesMenuLink = document.getElementById('notesMenuLink');
+  const calcMenuLink = document.getElementById('calcMenuLink');
+  const timerLink = document.getElementById('timerLink');
+
+  const clockModal = document.getElementById('clockModal');
+  const clockDisplay = document.getElementById('clockDisplay');
+  const clockClose = document.getElementById('clockClose');
+  const clockFormatBtn = document.getElementById('clockFormatBtn');
+  const clockFormatValue = document.getElementById('clockFormatValue');
+  const clockTimerBtn = document.getElementById('clockTimerBtn');
+  const clockTimerValue = document.getElementById('clockTimerValue');
+
+  const calendarModal = document.getElementById('calendarModal');
+  const calendarClose = document.getElementById('calendarClose');
+  const calendarTitle = document.getElementById('calendarTitle');
+  const calendarGrid = document.getElementById('calendarGrid');
+  const prevMonth = document.getElementById('prevMonth');
+  const nextMonth = document.getElementById('nextMonth');
+  const calendarTitleSm = document.getElementById('calendarTitleSm');
+  const calendarGridSm = document.getElementById('calendarGridSm');
+  const prevMonthSm = document.getElementById('prevMonthSm');
+  const nextMonthSm = document.getElementById('nextMonthSm');
+
+  const scheduleModal = document.getElementById('scheduleModal');
+  const scheduleClose = document.getElementById('scheduleClose');
+  const scheduleTabs = document.getElementById('scheduleTabs');
+  const scheduleBody = document.getElementById('scheduleBody');
+  const scheduleTableWrap = document.getElementById('scheduleTableWrap');
+  const scheduleEditor = document.getElementById('scheduleEditor');
+  const scheduleEditBtn = document.getElementById('scheduleEditBtn');
+  const scheduleTabsSm = document.getElementById('scheduleTabsSm');
+  const scheduleWrapSm = document.getElementById('scheduleWrapSm');
+  const scheduleBodySm = document.getElementById('scheduleBodySm');
+  const scheduleEditorSm = document.getElementById('scheduleEditorSm');
+  const scheduleEditBtnSm = document.getElementById('scheduleEditBtnSm');
+  const scheduleEditLabelSm = document.getElementById('scheduleEditLabelSm');
+
+  const timerModal = document.getElementById('timerModal');
+  const timerClose = document.getElementById('timerClose');
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerMinutes = document.getElementById('timerMinutes');
+  const timerSeconds = document.getElementById('timerSeconds');
+  const timerStartBtn = document.getElementById('timerStartBtn');
+  const timerResetBtn = document.getElementById('timerResetBtn');
+  const timerAlarm = document.getElementById('timerAlarm');
+
+  const noteTitle = document.getElementById('noteTitle');
+  const noteContent = document.getElementById('noteContent');
+  const noteStatus = document.getElementById('noteStatus');
+  const saveNoteBtn = document.getElementById('saveNoteBtn');
+  const newNoteBtn = document.getElementById('newNoteBtn');
+  const notesList = document.getElementById('notesList');
+
+  const calcModal = document.getElementById('calcModal');
+  const calcClose = document.getElementById('calcClose');
+  const calcFormatToggle = document.getElementById('calcFormatToggle');
+  const calcClearHistory = document.getElementById('calcClearHistory');
+  const calcExpression = document.getElementById('calcExpression');
+  const calcResult = document.getElementById('calcResult');
+  const calcHistoryList = document.getElementById('calcHistoryList');
+  const calcHistoryEmpty = document.getElementById('calcHistoryEmpty');
+
+  const dockCalc = document.getElementById('dockCalc');
+  const dockCalendar = document.getElementById('dockCalendar');
+  const dockSchedule = document.getElementById('dockSchedule');
+  const dockTimer = document.getElementById('dockTimer');
+
+  // ========== THEME ==========
+  function applyTheme(theme) {
+    const resolved = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = resolved;
+    const isDark = resolved === 'dark';
+    themeIconSun.style.display = isDark ? 'block' : 'none';
+    themeIconMoon.style.display = isDark ? 'none' : 'block';
+  }
+
+  applyTheme(localStorage.getItem('ruang-kuliah-theme') || 'dark');
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('ruang-kuliah-theme', next);
+  });
+
+  // ========== TIME & CLOCK ==========
+  let clockFormat = localStorage.getItem('ruang-kuliah-clock-format') === '12h' ? '12h' : '24h';
+  clockFormatValue.textContent = clockFormat;
+  let timerRemaining = 0;
+  let timerInterval = null;
+
+  function updateDateTime() {
+    const now = new Date();
+    const dateStr = new Intl.DateTimeFormat('id-ID', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(now);
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+
+    todayEl.textContent = dateStr;
+    if (clockFormat === '12h') {
+      const pm = h >= 12;
+      h = h % 12 || 12;
+      const hStr = String(h).padStart(2, '0');
+      currentTimeEl.textContent = `${hStr}:${m} ${pm ? 'PM' : 'AM'}`;
+      clockDisplay.textContent = `${hStr}:${m}:${s} ${pm ? 'PM' : 'AM'}`;
+    } else {
+      const hStr = String(h).padStart(2, '0');
+      currentTimeEl.textContent = `${hStr}:${m}`;
+      clockDisplay.textContent = `${hStr}:${m}:${s}`;
+    }
+  }
+
+  updateDateTime();
+  setInterval(updateDateTime, 1000);
+
+  clockTrigger.addEventListener('click', () => clockModal.classList.add('open'));
+  clockClose.addEventListener('click', () => clockModal.classList.remove('open'));
+  clockFormatBtn.addEventListener('click', () => {
+    clockFormat = clockFormat === '24h' ? '12h' : '24h';
+    localStorage.setItem('ruang-kuliah-clock-format', clockFormat);
+    clockFormatValue.textContent = clockFormat;
+    updateDateTime();
+  });
+  clockTimerBtn.addEventListener('click', () => {
+    clockModal.classList.remove('open');
+    timerModal.classList.add('open');
+  });
+
+  // ========== MENU OVERLAY (AUTO SCROLL RESET ON OPEN & CLOSE) ==========
+  function openMenu() {
+    menuDropdown.classList.add('open');
+    menuBackdrop.classList.add('open');
+    dockMenuBtn.setAttribute('aria-expanded', 'true');
+    menuDropdown.scrollTop = 0;
+    requestAnimationFrame(() => {
+      menuDropdown.scrollTop = 0;
+    });
+  }
+
+  function closeMenu() {
+    menuDropdown.scrollTop = 0;
+    menuDropdown.classList.remove('open');
+    menuBackdrop.classList.remove('open');
+    dockMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  dockMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (menuDropdown.classList.contains('open')) closeMenu();
+    else openMenu();
+  });
+
+  menuBackdrop.addEventListener('click', closeMenu);
+  menuClose.addEventListener('click', closeMenu);
+  menuDropdown.addEventListener('click', (e) => e.stopPropagation());
+
+  notesMenuLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeMenu();
+    document.getElementById('notes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    noteTitle.focus();
+  });
+
+  menuDropdown.querySelectorAll('a[target="_blank"]').forEach(link => {
+    link.addEventListener('click', () => closeMenu());
+  });
+
+  // ========== MODAL HELPERS ==========
+  function closeAllModals() {
+    clockModal.classList.remove('open');
+    calendarModal.classList.remove('open');
+    scheduleModal.classList.remove('open');
+    timerModal.classList.remove('open');
+    calcModal.classList.remove('open');
+  }
+
+  [clockModal, calendarModal, scheduleModal, timerModal, calcModal].forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  });
+
+  // ========== CALENDAR ==========
+  const currentDate = new Date();
+  let calendarMonth = currentDate.getMonth();
+  const calendarMonths = Array.from({ length: 13 }, (_, i) => new Date(currentDate.getFullYear(), i, 1));
+  const monthFormatter = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+  const shortMonthFormatter = new Intl.DateTimeFormat('id-ID', { month: 'short' });
+  const weekdayShort = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+  function renderCalendar(targetGrid, targetTitle, monthIndex, isCard) {
+    const month = calendarMonths[monthIndex];
+    if (targetTitle) targetTitle.textContent = monthFormatter.format(month);
+    const firstDay = new Date(month.getFullYear(), month.getMonth(), 1).getDay();
+    const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    const shortMon = shortMonthFormatter.format(month);
+
+    let html = weekdayShort.map(d => `<div class="calendar-weekday">${d}</div>`).join('');
+    html += Array.from({ length: firstDay }, () => '<div class="calendar-day empty"></div>').join('');
+    html += Array.from({ length: daysInMonth }, (_, i) => {
+      const day = i + 1;
+      const isToday =
+        month.getFullYear() === currentDate.getFullYear() &&
+        month.getMonth() === currentDate.getMonth() &&
+        day === currentDate.getDate();
+      if (isToday && isCard) {
+        return `<div class="calendar-day today"><span>${day}</span><span class="cal-today-mon">${escapeHtml(shortMon)}</span></div>`;
+      }
+      return `<div class="calendar-day${isToday ? ' today' : ''}">${day}</div>`;
+    }).join('');
+
+    targetGrid.innerHTML = html;
+  }
+
+  function refreshCalendars() {
+    renderCalendar(calendarGrid, calendarTitle, calendarMonth, false);
+    renderCalendar(calendarGridSm, calendarTitleSm, calendarMonth, true);
+    prevMonth.disabled = prevMonthSm.disabled = calendarMonth === 0;
+    nextMonth.disabled = nextMonthSm.disabled = calendarMonth === calendarMonths.length - 1;
+  }
+
+  prevMonth.addEventListener('click', () => { if (calendarMonth > 0) { calendarMonth--; refreshCalendars(); } });
+  nextMonth.addEventListener('click', () => { if (calendarMonth < calendarMonths.length - 1) { calendarMonth++; refreshCalendars(); } });
+  prevMonthSm.addEventListener('click', () => { if (calendarMonth > 0) { calendarMonth--; refreshCalendars(); } });
+  nextMonthSm.addEventListener('click', () => { if (calendarMonth < calendarMonths.length - 1) { calendarMonth++; refreshCalendars(); } });
+
+  dockCalendar.addEventListener('click', () => calendarModal.classList.add('open'));
+  calendarClose.addEventListener('click', () => calendarModal.classList.remove('open'));
+  refreshCalendars();
+
+  // ========== SCHEDULE ==========
+  const scheduleDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+  const scheduleConfigs = {
+    informatika: {
+      label: 'Informatika UNDIP',
+      key: 'studispace-class-schedule-v2',
+      defaults: {
+        Senin: [{ jam: '07.00 - 10.20', matkul: 'Struktur Diskret' }],
+        Selasa: [],
+        Rabu: [{ jam: '10.30 - 12.10', matkul: 'Matematik 1' }, { jam: '13.00 - 15.30', matkul: 'Dasar Sistem' }],
+        Kamis: [{ jam: '07.00 - 09.30', matkul: 'Dasar Pemrograman' }, { jam: '15.40 - 18.10', matkul: 'Aljabar Linear' }],
+        Jumat: [{ jam: '07.00 - 08.40', matkul: 'Bahasa Indonesia' }, { jam: '08.50 - 10.30', matkul: 'Pancasila' }, { jam: '10.40 - 11.30', matkul: 'Bahasa Inggris' }]
+      }
+    },
+    upn: {
+      label: 'Manajemen UPN',
+      key: 'studispace-class-schedule-upn',
+      defaults: {
+        Senin: [{ jam: '09.30 - 12.00', matkul: 'Matematika Ekonomi' }, { jam: '12.15 - 13.45', matkul: 'Bahasa Indonesia' }],
+        Selasa: [{ jam: '08.15 - 09.15', matkul: 'Olahraga' }, { jam: '12.00 - 13.45', matkul: 'Dasar Manajemen' }, { jam: '14.30 - 16.15', matkul: 'Ekonomi Mikro' }],
+        Rabu: [],
+        Kamis: [{ jam: '09.00 - 11.15', matkul: 'Agama' }, { jam: '16.30 - 18.15', matkul: 'PKN' }],
+        Jumat: [{ jam: '07.30 - 08.45', matkul: 'Dasar Akuntansi' }, { jam: '09.30 - 11.15', matkul: 'Bahasa Inggris' }]
+      }
+    }
+  };
+
+  const activeScheduleKey = 'studispace-active-schedule';
+  let activeScheduleId = localStorage.getItem(activeScheduleKey) || 'informatika';
+  if (!scheduleConfigs[activeScheduleId]) activeScheduleId = 'informatika';
+
+  function loadSchedule(id) {
+    const config = scheduleConfigs[id];
+    const stored = safeJsonParse(config.key, null);
+    const schedule = {};
+    scheduleDays.forEach(day => {
+      const source = Array.isArray(stored?.[day]) ? stored[day] : (config.defaults[day] || []);
+      schedule[day] = source.map(normalizeEntry);
+    });
+    return schedule;
+  }
+
+  let classSchedule = loadSchedule(activeScheduleId);
+  let scheduleDraft = null;
+  let scheduleEditing = false;
+
+  function saveSchedule() {
+    localStorage.setItem(scheduleConfigs[activeScheduleId].key, JSON.stringify(classSchedule));
+  }
+
+  function renderScheduleTabs() {
+    const html = Object.keys(scheduleConfigs).map(id =>
+      `<button class="schedule-tab${id === activeScheduleId ? ' active' : ''}" type="button" data-id="${id}">${scheduleConfigs[id].label}</button>`
+    ).join('');
+    scheduleTabs.innerHTML = html;
+    scheduleTabsSm.innerHTML = html;
+
+    document.querySelectorAll('#scheduleTabs .schedule-tab, #scheduleTabsSm .schedule-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.id !== activeScheduleId) {
+          setScheduleEditing(false);
+          activeScheduleId = btn.dataset.id;
+          localStorage.setItem(activeScheduleKey, activeScheduleId);
+          classSchedule = loadSchedule(activeScheduleId);
+          renderScheduleTabs();
+          renderScheduleTables();
+        }
+      });
+    });
+  }
+
+  function renderScheduleTables() {
+    const rowsHtml = scheduleDays.map(day => {
+      const entries = classSchedule[day] || [];
+      if (!entries.length) {
+        return `<tr><th>${day}</th><td class="schedule-time schedule-empty">—</td><td class="schedule-empty">—</td></tr>`;
+      }
+      return entries.map((e, i) =>
+        `<tr>${i === 0 ? `<th rowspan="${entries.length}">${day}</th>` : ''}<td class="schedule-time">${escapeHtml(e.jam)}</td><td class="schedule-course">${escapeHtml(e.matkul)}</td></tr>`
+      ).join('');
+    }).join('');
+    scheduleBody.innerHTML = rowsHtml;
+    scheduleBodySm.innerHTML = rowsHtml;
+  }
+
+  function buildEditorHtml() {
+    return scheduleDays.map(day => {
+      const list = scheduleDraft[day].length ? scheduleDraft[day] : (scheduleDraft[day] = [{ jam: '', matkul: '' }]);
+      const rows = list.map((e, i) => `
+        <div class="schedule-edit-row">
+          <input class="schedule-edit-input" data-day="${day}" data-idx="${i}" data-field="jam" value="${escapeHtml(e.jam === '—' ? '' : e.jam)}" placeholder="07.00 - 10.20">
+          <input class="schedule-edit-input" data-day="${day}" data-idx="${i}" data-field="matkul" value="${escapeHtml(e.matkul === '—' ? '' : e.matkul)}" placeholder="Mata kuliah">
+          <button class="schedule-remove-btn" type="button" data-day="${day}" data-idx="${i}" aria-label="Hapus baris">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      `).join('');
+      return `<div class="schedule-edit-day"><strong>${day}</strong>${rows}<button class="schedule-add-btn" type="button" data-day="${day}">+ Tambah</button></div>`;
+    }).join('');
+  }
+
+  function bindEditorEvents(container) {
+    container.querySelectorAll('.schedule-edit-input').forEach(input => {
+      input.addEventListener('input', () => {
+        const day = input.dataset.day;
+        const idx = parseInt(input.dataset.idx, 10);
+        scheduleDraft[day][idx][input.dataset.field] = input.value;
+      });
+    });
+
+    container.querySelectorAll('.schedule-remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scheduleDraft[btn.dataset.day].splice(parseInt(btn.dataset.idx, 10), 1);
+        renderScheduleEditors();
+      });
+    });
+
+    container.querySelectorAll('.schedule-add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scheduleDraft[btn.dataset.day].push({ jam: '', matkul: '' });
+        renderScheduleEditors();
+      });
+    });
+  }
+
+  function renderScheduleEditors() {
+    const html = buildEditorHtml();
+    scheduleEditor.innerHTML = html;
+    scheduleEditorSm.innerHTML = html;
+    bindEditorEvents(scheduleEditor);
+    bindEditorEvents(scheduleEditorSm);
+  }
+
+  function setScheduleEditing(editing) {
+    scheduleEditing = editing;
+    if (editing) {
+      scheduleDraft = {};
+      scheduleDays.forEach(day => {
+        scheduleDraft[day] = classSchedule[day].map(e => ({ ...e }));
+      });
+      renderScheduleEditors();
+      scheduleTableWrap.hidden = true;
+      scheduleEditor.hidden = false;
+      scheduleBodySm.closest('table').hidden = true;
+      scheduleEditorSm.hidden = false;
+      scheduleEditBtn.textContent = 'Selesai';
+      scheduleEditBtn.classList.add('active');
+      scheduleEditLabelSm.textContent = 'Selesai';
+      scheduleEditBtnSm.classList.add('active');
+    } else {
+      scheduleDraft = null;
+      scheduleTableWrap.hidden = false;
+      scheduleEditor.hidden = true;
+      scheduleBodySm.closest('table').hidden = false;
+      scheduleEditorSm.hidden = true;
+      scheduleEditBtn.textContent = 'Ubah Jadwal';
+      scheduleEditBtn.classList.remove('active');
+      scheduleEditLabelSm.textContent = 'Ubah Jadwal';
+      scheduleEditBtnSm.classList.remove('active');
+    }
+  }
+
+  function toggleScheduleEdit() {
+    if (!scheduleEditing) {
+      setScheduleEditing(true);
+    } else {
+      scheduleDays.forEach(day => {
+        classSchedule[day] = scheduleDraft[day]
+          .filter(e => e.jam.trim() || e.matkul.trim())
+          .map(normalizeEntry);
+      });
+      saveSchedule();
+      renderScheduleTables();
+      setScheduleEditing(false);
+    }
+  }
+
+  scheduleEditBtn.addEventListener('click', toggleScheduleEdit);
+  scheduleEditBtnSm.addEventListener('click', toggleScheduleEdit);
+  dockSchedule.addEventListener('click', () => scheduleModal.classList.add('open'));
+  scheduleClose.addEventListener('click', () => scheduleModal.classList.remove('open'));
+
+  renderScheduleTabs();
+  renderScheduleTables();
+
+  // ========== TIMER ==========
+  function renderTimer() {
+    const m = Math.floor(timerRemaining / 60);
+    const s = timerRemaining % 60;
+    const display = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    timerDisplay.textContent = display;
+    clockTimerValue.textContent = display;
+    headerTimerValue.textContent = display;
+    headerTimerBtn.classList.toggle('active', Boolean(timerInterval) || timerRemaining > 0);
+  }
+
+  function updateTimerFromInputs() {
+    const m = Math.max(0, Math.min(999, parseInt(timerMinutes.value, 10) || 0));
+    const s = Math.max(0, Math.min(59, parseInt(timerSeconds.value, 10) || 0));
+    timerMinutes.value = m;
+    timerSeconds.value = s;
+    timerRemaining = m * 60 + s;
+    renderTimer();
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerStartBtn.textContent = 'Mulai';
+    renderTimer();
+  }
+
+  function toggleTimer() {
+    if (timerInterval) {
+      stopTimer();
+      return;
+    }
+    if (timerRemaining <= 0) updateTimerFromInputs();
+    if (timerRemaining <= 0) return;
+
+    timerAlarm.muted = true;
+    timerAlarm.play().catch(() => {});
+    setTimeout(() => {
+      timerAlarm.pause();
+      timerAlarm.currentTime = 0;
+      timerAlarm.muted = false;
+    }, 150);
+
+    timerStartBtn.textContent = 'Jeda';
+    timerInterval = setInterval(() => {
+      timerRemaining--;
+      renderTimer();
+      if (timerRemaining <= 0) {
+        stopTimer();
+        timerAlarm.currentTime = 0;
+        timerAlarm.play().catch(() => {});
+      }
+    }, 1000);
+  }
+
+  function openTimerModal() {
+    if (!timerInterval && timerRemaining <= 0) updateTimerFromInputs();
+    timerModal.classList.add('open');
+  }
+
+  headerTimerBtn.addEventListener('click', openTimerModal);
+  dockTimer.addEventListener('click', openTimerModal);
+  timerLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeMenu();
+    openTimerModal();
+  });
+  timerClose.addEventListener('click', () => timerModal.classList.remove('open'));
+  timerStartBtn.addEventListener('click', toggleTimer);
+  timerResetBtn.addEventListener('click', () => {
+    stopTimer();
+    updateTimerFromInputs();
+  });
+
+  [timerMinutes, timerSeconds].forEach(input => {
+    input.addEventListener('change', () => {
+      if (!timerInterval) updateTimerFromInputs();
+    });
+    input.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (timerInterval) return;
+      const delta = e.deltaY < 0 ? 1 : -1;
+      const val = parseInt(input.value, 10) || 0;
+      const max = input === timerMinutes ? 999 : 59;
+      input.value = Math.max(0, Math.min(max, val + delta));
+      updateTimerFromInputs();
+    }, { passive: false });
+  });
+
+  renderTimer();
+
+  // ========== QUICK NOTES ==========
+  const notesKey = 'ruang-kuliah-notes';
+  let notes = safeJsonParse(notesKey, []);
+  if (!Array.isArray(notes)) notes = [];
+  let editingNoteId = null;
+  let noteStatusTimer = null;
+
+  function clearNote() {
+    editingNoteId = null;
+    noteTitle.value = '';
+    noteContent.value = '';
+    noteTitle.focus();
+  }
+
+  function renderNotes() {
+    notesList.innerHTML = notes.map(note => {
+      const preview = note.content || 'Catatan kosong';
+      return `
+        <div class="note-item">
+          <div class="note-item-content">
+            <strong>${escapeHtml(note.title)}</strong>
+            <p>${escapeHtml(preview)}</p>
+          </div>
+          <div class="note-item-actions">
+            <button class="note-icon-btn" type="button" data-edit="${note.id}" aria-label="Edit catatan">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="note-icon-btn delete" type="button" data-delete="${note.id}" aria-label="Hapus catatan">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    notesList.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const note = notes.find(n => n.id === parseInt(btn.dataset.edit, 10));
+        if (note) {
+          editingNoteId = note.id;
+          noteTitle.value = note.title;
+          noteContent.value = note.content;
+          noteTitle.focus();
+        }
+      });
+    });
+
+    notesList.querySelectorAll('[data-delete]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.delete, 10);
+        notes = notes.filter(n => n.id !== id);
+        localStorage.setItem(notesKey, JSON.stringify(notes));
+        if (editingNoteId === id) clearNote();
+        renderNotes();
+      });
+    });
+  }
+
+  saveNoteBtn.addEventListener('click', () => {
+    if (!noteTitle.value.trim() && !noteContent.value.trim()) return;
+    const note = {
+      id: editingNoteId || Date.now(),
+      title: noteTitle.value.trim() || 'Tanpa judul',
+      content: noteContent.value.trim(),
+      updatedAt: Date.now()
+    };
+    const idx = notes.findIndex(n => n.id === editingNoteId);
+    if (idx >= 0) notes[idx] = note;
+    else notes.unshift(note);
+    localStorage.setItem(notesKey, JSON.stringify(notes));
+    editingNoteId = note.id;
+    renderNotes();
+    noteStatus.classList.add('show');
+    clearTimeout(noteStatusTimer);
+    noteStatusTimer = setTimeout(() => noteStatus.classList.remove('show'), 1500);
+  });
+
+  newNoteBtn.addEventListener('click', clearNote);
+
+  const oldNote = localStorage.getItem('ruang-kuliah-note');
+  if (!notes.length && oldNote) {
+    notes = [{ id: Date.now(), title: 'Catatan lama', content: oldNote, updatedAt: Date.now() }];
+    localStorage.setItem(notesKey, JSON.stringify(notes));
+  }
+  renderNotes();
+
+  // ========== INTEGRATED CALCULATOR (NAMESPACED) ==========
+  const calcHistoryKey = 'ruang-kuliah-calculator-history';
+  const calcSepKey = 'ruang-kuliah-calculator-thousand-separator';
+  const calcNS = {
+    current: '0',
+    formula: '',
+    history: safeJsonParse(calcHistoryKey, []),
+    thousandSeparator: localStorage.getItem(calcSepKey) !== 'off'
+  };
+  if (!Array.isArray(calcNS.history)) calcNS.history = [];
+
+  function calcFormatNumber(value) {
+    if (!calcNS.thousandSeparator) return String(value);
+    const parts = String(value).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return parts.join(',');
+  }
+
+  function calcUpdateDisplay() {
+    calcResult.textContent = calcFormatNumber(calcNS.current);
+    calcExpression.textContent = calcNS.formula || '\xa0';
+  }
+
+  function calcSyncFormatBtn() {
+    calcFormatToggle.setAttribute('aria-pressed', String(calcNS.thousandSeparator));
+    calcFormatToggle.textContent = `Pemisah ribuan: ${calcNS.thousandSeparator ? 'Aktif' : 'Nonaktif'}`;
+  }
+
+  function calcRenderHistory() {
+    if (!calcNS.history.length) {
+      calcHistoryList.innerHTML = '';
+      calcHistoryEmpty.hidden = false;
+      return;
+    }
+    calcHistoryEmpty.hidden = true;
+    calcHistoryList.innerHTML = calcNS.history.map(item => `
+      <div class="calc-history-item">
+        <span>${escapeHtml(item.expr)}</span>
+        <strong>= ${escapeHtml(item.result)}</strong>
+      </div>
+    `).join('');
+  }
+
+  function calcEvaluateSafe(expr) {
+    const normalized = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/,/g, '.');
+    if (!/^[0-9+\-*/().\s]+$/.test(normalized)) throw new Error('Invalid');
+    const val = Function(`"use strict"; return (${normalized});`)();
+    if (typeof val !== 'number' || !Number.isFinite(val)) throw new Error('Invalid');
+    return String(Number(val.toFixed(6)));
+  }
+
+  function calcHandleValue(val) {
+    const opMap = { '*': '×', '/': '÷', '-': '−' };
+    if (['+', '*', '/', '-'].includes(val)) {
+      calcNS.formula += ` ${calcNS.current} ${opMap[val] || val} `;
+      calcNS.current = '0';
+    } else if (val === '%') {
+      calcNS.current = String(Number(calcNS.current) / 100);
+    } else if (val === '.') {
+      if (!calcNS.current.includes('.')) calcNS.current += '.';
+    } else {
+      if (calcNS.current === '0') calcNS.current = val;
+      else calcNS.current += val;
+    }
+    calcUpdateDisplay();
+  }
+
+  function calcHandleClear() {
+    calcNS.current = '0';
+    calcNS.formula = '';
+    calcUpdateDisplay();
+  }
+
+  function calcHandleBackspace() {
+    calcNS.current = calcNS.current.length > 1 ? calcNS.current.slice(0, -1) : '0';
+    calcUpdateDisplay();
+  }
+
+  function calcHandleEquals() {
+    try {
+      const fullExpr = (calcNS.formula + calcNS.current).trim();
+      const res = calcEvaluateSafe(fullExpr);
+      calcNS.history.unshift({ expr: fullExpr, result: res });
+      if (calcNS.history.length > 20) calcNS.history.pop();
+      localStorage.setItem(calcHistoryKey, JSON.stringify(calcNS.history));
+      calcNS.formula = '';
+      calcNS.current = res;
+      calcRenderHistory();
+      calcUpdateDisplay();
+    } catch {
+      calcResult.textContent = 'Error';
+    }
+  }
+
+  function openCalcModal() {
+    calcSyncFormatBtn();
+    calcUpdateDisplay();
+    calcRenderHistory();
+    calcModal.classList.add('open');
+  }
+
+  calcModal.querySelectorAll('.calc-key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.value;
+      const action = btn.dataset.action;
+      if (value !== undefined) calcHandleValue(value);
+      if (action === 'clear') calcHandleClear();
+      if (action === 'backspace') calcHandleBackspace();
+      if (action === 'equals') calcHandleEquals();
+    });
+  });
+
+  calcFormatToggle.addEventListener('click', () => {
+    calcNS.thousandSeparator = !calcNS.thousandSeparator;
+    localStorage.setItem(calcSepKey, calcNS.thousandSeparator ? 'on' : 'off');
+    calcSyncFormatBtn();
+    calcUpdateDisplay();
+  });
+
+  calcClearHistory.addEventListener('click', () => {
+    calcNS.history = [];
+    localStorage.removeItem(calcHistoryKey);
+    calcRenderHistory();
+  });
+
+  dockCalc.addEventListener('click', openCalcModal);
+  calcClose.addEventListener('click', () => calcModal.classList.remove('open'));
+  calcMenuLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeMenu();
+    openCalcModal();
+  });
+
+  calcSyncFormatBtn();
+  calcRenderHistory();
+  calcUpdateDisplay();
+
+  // ========== GLOBAL KEYBOARD HANDLERS ==========
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMenu();
+      closeAllModals();
+      return;
+    }
+    if (!calcModal.classList.contains('open')) return;
+    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+
+    if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
+      calcHandleValue(e.key);
+    } else if (['+', '-', '*', '/'].includes(e.key)) {
+      calcHandleValue(e.key);
+    } else if (e.key === '%') {
+      calcHandleValue('%');
+    } else if (e.key === 'Enter' || e.key === '=') {
+      e.preventDefault();
+      calcHandleEquals();
+    } else if (e.key === 'Backspace') {
+      calcHandleBackspace();
+    }
+  });
+})();
+</script>
+</body>
+</html>
